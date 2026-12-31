@@ -1,0 +1,12 @@
+{
+    "name": "abarcagerson/php-ejercicios",
+    "description": "Retos de Codewars resueltos en PHP puro",
+    "type": "project",
+    "require": {
+        "php": "^8.2",
+        "ext-mbstring": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5"
+    }
+}
