@@ -38,3 +38,15 @@ function toCamelCase(string $cadena): string
 
     return implode("", $array_resultado);
 }
+
+return [
+    'title' => 'Convert string to camel case',
+    'topic' => 'Textos',
+    'summary' => 'Pasa un texto separado por guiones a camelCase.',
+    'kyu' => 6,
+    'kata' => '517abf86da9663f1d2000003',
+    'examples' => [
+        [['the-stealth-warrior'], 'theStealthWarrior'],
+        [['The_Stealth_Warrior'], 'TheStealthWarrior'],
+    ],
+];

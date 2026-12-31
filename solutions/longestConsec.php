@@ -29,3 +29,16 @@ function longestConsec(array $array, int $k): string
 
     return "";
 }
+
+return [
+    'title' => 'Consecutive strings',
+    'topic' => 'Textos',
+    'summary' => 'Une k textos seguidos y devuelve la primera unión más larga.',
+    'kyu' => 6,
+    'kata' => '56a5d994ac971f1ac500003e',
+    'examples' => [
+        [[['zone', 'abigail', 'theta'], 2], 'abigailtheta'],
+        [[['tree', 'foling', 'trashy', 'blue'], 2], 'folingtrashy'],
+        [[['ejjjjmmtthh', 'zxxuueeg', 'aanlljrrrxx', 'dqqqaaabbb', 'oocccffuucccjjjkkkjyyyeehh'], 1], 'oocccffuucccjjjkkkjyyyeehh'],
+    ],
+];

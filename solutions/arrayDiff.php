@@ -11,3 +11,16 @@ function arrayDiff(array $a, array $b): array
 
     return $array_salida;
 }
+
+return [
+    'title' => 'Array.diff',
+    'topic' => 'Listas',
+    'summary' => 'Quita de una lista todos los valores que están en la otra.',
+    'kyu' => 6,
+    'kata' => '523f5d21c841566fde000009',
+    'examples' => [
+        [[[1, 2, 2, 3], [2]], [1, 3]],
+        [[[1, 2], [1]], [2]],
+        [[[], [1, 2]], []],
+    ],
+];

@@ -16,3 +16,15 @@ function CaesarCipher(String $letra, int $saltos): String {
 
     return $palabraFinal;
 }
+
+return [
+    'title' => 'Caesar Cipher Helper',
+    'topic' => 'Textos',
+    'summary' => 'Cifra un texto moviendo cada letra varias posiciones en el alfabeto.',
+    'kyu' => 5,
+    'kata' => '526d42b6526963598d0004db',
+    'examples' => [
+        [['Codewars', 5], 'HTIJBFWX'],
+        [['BFKKQJX', -5], 'WAFFLES'],
+    ],
+];

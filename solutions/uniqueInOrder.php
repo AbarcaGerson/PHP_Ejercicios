@@ -22,3 +22,17 @@ function uniqueInOrder($iterable): array
 
     return $base;
 }
+
+return [
+    'title' => 'Unique In Order',
+    'topic' => 'Listas',
+    'summary' => 'Quita los elementos iguales que están juntos y conserva el orden.',
+    'kyu' => 6,
+    'kata' => '54e6533c92449cc251001667',
+    'examples' => [
+        [['ABBCcAD'], ['A', 'B', 'C', 'c', 'A', 'D']],
+        [['AAAABBBCCDAABBB'], ['A', 'B', 'C', 'D', 'A', 'B']],
+        [[[1, 2, 2, 3, 3]], [1, 2, 3]],
+        [[['a', 'b', 'b']], ['a', 'b']],
+    ],
+];

@@ -19,3 +19,16 @@ function dashatize(int $num): string {
 
     return $result;
 }
+
+return [
+    'title' => 'Dashatize it',
+    'topic' => 'Números',
+    'summary' => 'Pone guiones alrededor de cada dígito impar.',
+    'kyu' => 6,
+    'kata' => '58223370aef9fc03fd000071',
+    'examples' => [
+        [[974302], '9-7-4-3-02'],
+        [[274], '2-7-4'],
+        [[6815], '68-1-5'],
+    ],
+];

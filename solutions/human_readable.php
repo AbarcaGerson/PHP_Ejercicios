@@ -23,3 +23,16 @@ function human_readable(int $seconds): string
 
     return '00:00:00';
 }
+
+return [
+    'title' => 'Human Readable Time',
+    'topic' => 'Números',
+    'summary' => 'Convierte segundos al formato HH:MM:SS.',
+    'kyu' => 5,
+    'kata' => '52685f7382004e774f0001f7',
+    'examples' => [
+        [[86399], '23:59:59'],
+        [[0], '00:00:00'],
+        [[359999], '99:59:59'],
+    ],
+];

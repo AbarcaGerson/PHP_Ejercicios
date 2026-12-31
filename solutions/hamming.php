@@ -14,3 +14,16 @@ function hamming(string $a, string $b): int
 
     return $contador;
 }
+
+return [
+    'title' => 'Hamming Distance',
+    'topic' => 'Textos',
+    'summary' => 'Cuenta en cuántas posiciones se diferencian dos textos del mismo largo.',
+    'kyu' => 6,
+    'kata' => '5410c0e6a0e736cf5b000e69',
+    'examples' => [
+        [['espresso', 'Expresso'], 2],
+        [['I like turtles', 'I like turkeys'], 3],
+        [['Hello World', 'Hello World'], 0],
+    ],
+];

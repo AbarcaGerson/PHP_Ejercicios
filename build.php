@@ -1,7 +1,9 @@
 <?php
 
-// Ejecuta cada solución, dibuja su tarjeta en cards/ y actualiza la galería del README.
+// Ejecuta cada solución, dibuja su tarjeta en cards/ y actualiza el resumen y la galería del README.
 // Uso: php build.php
+
+require_once __DIR__ . '/exercises.php';
 
 const CARD_WIDTH = 420;
 const CARD_HEIGHT = 210;
@@ -15,6 +17,24 @@ function asText(mixed $value): string
 function escape(string $text): string
 {
     return htmlspecialchars($text, ENT_QUOTES | ENT_XML1);
+}
+
+// Los mismos colores que usa Codewars
+function levelColor(int $kyu): string
+{
+    if ($kyu >= 7) {
+        return '#e6e6e6';
+    }
+
+    if ($kyu >= 5) {
+        return '#ecb613';
+    }
+
+    if ($kyu >= 3) {
+        return '#5ba8ff';
+    }
+
+    return '#b993ff';
 }
 
 function codeLines(array $lines, int $y, string $color): string
@@ -43,7 +63,7 @@ function drawCard(string $function, array $exercise): string
     $svg .= "  <style>.code { font: 15px ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace; } .title { font: 600 16px 'Segoe UI', Helvetica, Arial, sans-serif; } .small { font: 600 12px 'Segoe UI', Helvetica, Arial, sans-serif; }</style>\n";
     $svg .= '  <rect x="1" y="1" width="418" height="208" rx="12" fill="#1f2333" stroke="#4f5b93" stroke-width="2"/>' . "\n";
     $svg .= '  <text x="24" y="36" class="title" fill="#ffffff">' . escape($exercise['title']) . "</text>\n";
-    $svg .= '  <rect x="344" y="19" width="54" height="24" rx="12" fill="#ecb613"/>' . "\n";
+    $svg .= '  <rect x="344" y="19" width="54" height="24" rx="12" fill="' . levelColor($exercise['kyu']) . '"/>' . "\n";
     $svg .= '  <text x="371" y="35" class="small" fill="#1f2333" text-anchor="middle">' . $exercise['kyu'] . " kyu</text>\n";
     $svg .= '  <line x1="24" y1="54" x2="396" y2="54" stroke="#3a4163"/>' . "\n";
     $svg .= codeLines($callLines, 80, '#b8c0e0');
@@ -81,20 +101,49 @@ function drawGallery(array $topics): string
     return $gallery;
 }
 
-$topics = require __DIR__ . '/exercises.php';
+function drawSummary(array $topics): string
+{
+    $total = 0;
+    $levels = [];
+
+    foreach ($topics as $exercises) {
+        foreach ($exercises as $exercise) {
+            $total++;
+            $levels[$exercise['kyu']] = ($levels[$exercise['kyu']] ?? 0) + 1;
+        }
+    }
+
+    ksort($levels);
+    $parts = [];
+
+    foreach ($levels as $kyu => $count) {
+        $parts[] = "{$count} de {$kyu} kyu";
+    }
+
+    return "Van **{$total} ejercicios**: " . implode(', ', $parts) . ". Mientras más bajo el kyu, más difícil.\n";
+}
+
+function replaceSection(string $readme, string $name, string $content): string
+{
+    $start = "<!-- {$name}:start -->";
+    $end = "<!-- {$name}:end -->";
+
+    return strstr($readme, $start, true) . "{$start}\n\n" . trim($content) . "\n\n" . strstr($readme, $end);
+}
+
+$topics = exercises();
+
+array_map('unlink', glob(__DIR__ . '/cards/*.svg'));
 
 foreach ($topics as $exercises) {
     foreach ($exercises as $function => $exercise) {
-        require __DIR__ . "/solutions/{$function}.php";
         file_put_contents(__DIR__ . "/cards/{$function}.svg", drawCard($function, $exercise));
     }
 }
 
 $readme = file_get_contents(__DIR__ . '/README.md');
-$start = '<!-- gallery:start -->';
-$end = '<!-- gallery:end -->';
-$before = strstr($readme, $start, true);
-$after = strstr($readme, $end);
-file_put_contents(__DIR__ . '/README.md', $before . $start . "\n\n" . drawGallery($topics) . $after);
+$readme = replaceSection($readme, 'summary', drawSummary($topics));
+$readme = replaceSection($readme, 'gallery', drawGallery($topics));
+file_put_contents(__DIR__ . '/README.md', $readme);
 
 echo "Tarjetas y README actualizados.\n";

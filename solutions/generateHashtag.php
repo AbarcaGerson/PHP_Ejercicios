@@ -15,3 +15,16 @@ function generateHashtag($str) {
 
     return $hashtag;
 }
+
+return [
+    'title' => 'The Hashtag Generator',
+    'topic' => 'Textos',
+    'summary' => 'Convierte una frase en un hashtag, o devuelve false si queda vacío o pasa de 140 caracteres.',
+    'kyu' => 5,
+    'kata' => '52449b062fb80683ec000024',
+    'examples' => [
+        [['codewars is nice'], '#CodewarsIsNice'],
+        [[''], false],
+        [[str_repeat('a', 140)], false],
+    ],
+];

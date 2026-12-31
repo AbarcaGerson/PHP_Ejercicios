@@ -19,3 +19,17 @@ function hexa_rgb(int $var): int
         return 0;
     }
 }
+
+return [
+    'title' => 'RGB To Hex Conversion',
+    'topic' => 'Números',
+    'summary' => 'Convierte un color RGB a hexadecimal y corrige los valores fuera de rango.',
+    'kyu' => 5,
+    'kata' => '513e08acc600c94f01000001',
+    'swatch' => true,
+    'examples' => [
+        [[148, 0, 211], '9400D3'],
+        [[255, 255, 300], 'FFFFFF'],
+        [[-20, 0, 0], '000000'],
+    ],
+];
